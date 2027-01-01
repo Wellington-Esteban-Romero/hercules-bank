@@ -12,6 +12,8 @@ public interface TransactionMapper {
     @Mapping(target = "fee", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "createAt", ignore = true)
+    @Mapping(target = "sourceAccountId", source = "fromAccountId")
+    @Mapping(target = "targetAccountId", source = "toAccountId")
     Transaction toEntity (TransferRequest request);
 
     TransactionResponse toResponse (Transaction t);

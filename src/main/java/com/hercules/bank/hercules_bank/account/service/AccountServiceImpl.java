@@ -1,5 +1,6 @@
 package com.hercules.bank.hercules_bank.account.service;
 
+import com.hercules.bank.hercules_bank.account.exception.AccountNotFoundException;
 import com.hercules.bank.hercules_bank.account.model.Account;
 import com.hercules.bank.hercules_bank.account.repository.AccountRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,8 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public Account findById (Long id) {
-        return accountRepository.findById(id).orElseThrow(() -> new RuntimeException("No se encuentra la cuenta con id= " + id));
+        return accountRepository.findById(id)
+                .orElseThrow(() -> new AccountNotFoundException(id));
     }
 
 }

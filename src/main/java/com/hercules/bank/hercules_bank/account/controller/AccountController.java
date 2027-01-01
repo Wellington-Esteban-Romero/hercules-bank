@@ -5,6 +5,7 @@ import com.hercules.bank.hercules_bank.account.dto.AccountResponse;
 import com.hercules.bank.hercules_bank.account.dto.CreateAccountRequest;
 import com.hercules.bank.hercules_bank.account.model.Account;
 import com.hercules.bank.hercules_bank.account.service.AccountService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class AccountController {
     private final AccountMapper accountMapper;
 
     @PostMapping
-    public ResponseEntity<AccountResponse> create (@RequestBody CreateAccountRequest request) {
+    public ResponseEntity<AccountResponse> create (@Valid @RequestBody CreateAccountRequest request) {
         Account account = accountMapper.toEntity(request);
         Account saved = accountService.create(account);
         return ResponseEntity.status(HttpStatus.CREATED).body(accountMapper.toResponse(saved));

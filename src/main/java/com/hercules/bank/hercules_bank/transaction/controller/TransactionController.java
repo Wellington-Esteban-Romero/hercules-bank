@@ -6,6 +6,7 @@ import com.hercules.bank.hercules_bank.transaction.dto.TransferRequest;
 import com.hercules.bank.hercules_bank.transaction.model.Transaction;
 import com.hercules.bank.hercules_bank.transaction.service.TransactionQueryService;
 import com.hercules.bank.hercules_bank.transaction.service.TransferService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class TransactionController {
     private final TransactionMapper transactionMapper;
 
     @PostMapping("/transfer")
-    public ResponseEntity<TransactionResponse> transfer (@RequestBody TransferRequest request) {
+    public ResponseEntity<TransactionResponse> transfer (@Valid @RequestBody TransferRequest request) {
         Transaction transaction = transactionMapper.toEntity(request);
         Transaction transactionSave = transferService.execute(transaction.getSourceAccountId(),
                 transaction.getTargetAccountId(),

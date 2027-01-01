@@ -1,6 +1,9 @@
 package com.hercules.bank.hercules_bank.transaction.service;
 
+import com.hercules.bank.hercules_bank.account.exception.AccountNotFoundException;
 import com.hercules.bank.hercules_bank.account.model.Account;
+import com.hercules.bank.hercules_bank.transaction.exception.AccountNotActiveException;
+import com.hercules.bank.hercules_bank.transaction.exception.InsufficientFoundException;
 import com.hercules.bank.hercules_bank.transaction.model.Transaction;
 import com.hercules.bank.hercules_bank.account.repository.AccountRepository;
 import com.hercules.bank.hercules_bank.transaction.repository.TransactionRepository;
@@ -22,24 +25,24 @@ public class TransferServiceImpl implements TransferService {
 
     @Override
     @Transactional
-    public Transaction execute(Long fromId, Long toId, BigDecimal amount) {
+    public Transaction  execute(Long fromId, Long toId, BigDecimal amount) {
         // Buscar cuentas
         Account from = accountRepository.findById(fromId)
-                .orElseThrow(() -> new RuntimeException("Cuenta origen no encontrada"));
+                .orElseThrow(() -> new AccountNotFoundException(fromId));
         Account to = accountRepository.findById(toId)
-                .orElseThrow(() -> new RuntimeException("Cuenta destino no encontrada"));
+                .orElseThrow(() -> new AccountNotFoundException(toId));
 
         // Validar que la cuenta esté activa
         if (!"ACTIVE".equals(from.getStatus())) {
-            throw new RuntimeException("La cuenta origen no está activa");
+            throw new AccountNotActiveException(from.getId(), from.getStatus());
         }
         if (!"ACTIVE".equals(to.getStatus())) {
-            throw new RuntimeException("La cuenta destino no está activa");
+            throw new AccountNotActiveException(from.getId(), from.getStatus());
         }
 
         // Validar fondos
         if (from.getBalance().compareTo(amount) < 0) {
-            throw new RuntimeException("Fondos insuficientes");
+            throw new InsufficientFoundException("Fondos insuficientes");
         }
 
         // Calcular comisión
